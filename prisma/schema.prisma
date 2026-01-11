@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guess {
+  id        Int      @id @default(autoincrement())
+  code      String
+  isWinner  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  sessionId String?  @unique
+}
+
+
+model Jackpot {
+  id                Int      @id @default(autoincrement())
+  currentAmount     Float
+  baseAmount        Float
+  growthPerDonation Float
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
